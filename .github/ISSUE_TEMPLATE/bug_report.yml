@@ -75,7 +75,7 @@ body:
     attributes:
       label: AC rev. hash/commit
       value: |
-       https://github.com/chromiecraft/azerothcore-wotlk/commit/8e27b161d32fd637cb05a868729659ecb30f24ed
+       https://github.com/chromiecraft/azerothcore-wotlk/commit/65e5a9879480cd34eb5b1bede11a63c7256858aa
       description: |
         This field is used for the triage process, you don't need to edit this!
     validations:
