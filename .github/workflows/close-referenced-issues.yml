@@ -18,13 +18,18 @@ jobs:
           OUR_REPO: "chromiecraft"
         run: |
           # Fetch the last 20 closed issues from the external repo
-          CLOSED_ISSUES=$(gh issue list -R "$REPO_OWNER/$SOURCE_REPO" --state closed --search "sort:updated-desc" --limit 20 --json number,body)
+          CLOSED_ISSUES=$(gh issue list -R "$REPO_OWNER/$SOURCE_REPO" --state closed --search "sort:updated-desc" --limit 20 --json number,body,stateReason)
 
           echo "Checking issues..."
           # Process only if JSON is valid
           echo "$CLOSED_ISSUES" | jq -c '.[]' | while read -r issue; do
             ISSUE_NUMBER=$(echo "$issue" | jq -r '.number')
             BODY=$(echo "$issue" | jq -r '.body')
+
+            # Duplicate and not-planned closures upstream don't mean the bug is fixed
+            if [[ "$(echo "$issue" | jq -r '.stateReason')" != "COMPLETED" ]]; then
+              continue
+            fi
 
             # Extract issue references (eg. https://github.com/$OUR_OWNER/$OUR_REPO/issues/123)
             REFERENCES=$(echo "$BODY" | head -n 10 | grep -oE "https://github.com/$OUR_OWNER/$OUR_REPO/issues/[0-9]+" | grep -oE '[0-9]+$' || true)
