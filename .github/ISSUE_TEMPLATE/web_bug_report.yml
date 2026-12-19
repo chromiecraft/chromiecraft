@@ -1,19 +1,12 @@
-name: Web Bug Report
+name: Website Bug Report
 description: Report an issue with the ChromieCraft website or web applications.
-title: "[Web]: "
+title: "[Website]: "
 labels: ["Website"]
 body:
   - type: markdown
     attributes:
       value: |
         Thank you for reporting a bug with the ChromieCraft website! Please provide as much detail as possible, and ensure all required fields are completed. Incomplete reports may be closed.
-  - type: input
-    id: title
-    attributes:
-      label: Bug Title
-      description: Briefly describe the issue (e.g., "Navbar not working on mobile devices").
-    validations:
-      required: true
   - type: textarea
     id: current
     attributes:
@@ -102,4 +95,4 @@ body:
       placeholder: |
         https://chromiecraft.org/example-page
     validations:
-      required: false
+      required: true
